@@ -1,0 +1,34 @@
+MENJALANKAN SERVICE NODE JS :
+/media/linux-orthanc/4df25d78-408a-40b5-9568-57a79011a361/www/wa-gateway# pm2 start server.js --name wa-gateway
+---------------------------------------------------------------------------------------------------------------
+RESTART NODE JS :
+root@linuxorthanc-desktop:/media/linux-orthanc/4df25d78-408a-40b5-9568-57a79011a361/www/wa-gateway# pm2 restart wa-gateway
+---------------------------------------------------------------------------------------------------------------
+INSTAL QR CODE :
+/media/linux-orthanc/4df25d78-408a-40b5-9568-57a79011a361/www/wa-gateway# npm install qrcode
+---------------------------------------------------------------------------------------------------------------
+Langkah Terakhir untuk WA Gateway: Scan QR Code
+Sekarang aplikasinya sudah hidup, kita tinggal menghubungkannya dengan nomor WhatsApp Anda.
+
+Ketik perintah ini di terminal yang sama:
+---------------------------------------------------------------------------------------------------------------
+bash
+
+pm2 logs wa-gateway
+---------------------------------------------------------------------------------------------------------------
+Tunggu beberapa saat, QR Code akan muncul di terminal (berbentuk kotak-kotak ASCII).
+
+Buka WhatsApp di HP Anda.
+Masuk ke Setelan (atau Pengaturan) -> Perangkat Tertaut -> Tautkan Perangkat.
+Scan QR Code yang ada di layar terminal.
+Jika berhasil, di terminal akan muncul tulisan: ✅ WhatsApp Gateway Terhubung!
+Tekan Ctrl + C di keyboard untuk keluar dari mode monitoring log. (Aplikasi tetap berjalan di background).
+
+
+****************************************************************************************************************
+User admin : admin
+password   : admin123
+---------------------------------------------------------------------------------------------------------------
+
+
+
