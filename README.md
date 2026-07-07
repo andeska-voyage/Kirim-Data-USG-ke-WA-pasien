@@ -1,6 +1,4 @@
-<img width="604" height="842" alt="Screenshot 2026-07-07 150256" src="https://github.com/user-attachments/assets/29034b12-034a-40c0-bea3-b055a60d1988" />
-
-
+<img width="604" height="842" alt="Screenshot 2026-07-07 150256" src="https://github.com/user-attachments/assets/29034b12-034a-40c0-bea3-b055a60d1988" /><img width="681" height="841" alt="Screenshot 2026-07-07 150411" src="https://github.com/user-attachments/assets/b538302d-497d-4252-87ce-86104bc17f0f" /><img width="647" height="831" alt="Screenshot 2026-07-07 150427" src="https://github.com/user-attachments/assets/f3f90e87-d5b9-4167-b2b9-5a99a1e0eb20" />
 # Kirim-Data-USG-ke-WA-pasien
 
 🩻 USG-WA Sender (Integrasi Orthanc, SIMRS & WhatsApp Gateway)
