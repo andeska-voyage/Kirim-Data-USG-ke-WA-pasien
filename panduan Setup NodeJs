@@ -1,0 +1,164 @@
+📌 Prasyarat
+Server Linux (direkomendasikan Linux Mint/Ubuntu dengan aaPanel).
+Node.js versi 18.x atau 20.x (bisa diinstall via menu App Store aaPanel -> PM2 Manager).
+Port 3000 (atau port lain yang dipilih) tidak digunakan oleh aplikasi lain dan dibuka di Firewall.
+
+Langkah 1: Buat Folder Project
+Buka terminal di server Anda, lalu buat folder khusus untuk WA Gateway (disarankan di dalam direktori aaPanel agar mudah dikelola):
+-------------------------------------------------------------------------------------------------------------------------------------
+mkdir -p /www/wwwroot/wa-gateway
+cd /www/wwwroot/wa-gateway
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Langkah 2: Inisialisasi Project & Install Library
+Jalankan perintah berikut secara berurutan di dalam folder tersebut:
+-------------------------------------------------------------------------------------------------------------------------------------
+# Inisialisasi package.json
+npm init -y
+
+# Install library Express, Baileys (WA), dan QRCode
+npm install express @whiskeysockets/baileys qrcode
+-------------------------------------------------------------------------------------------------------------------------------------
+(Jika muncul peringatan warn berisi npm warn allow-scripts..., jalankan perintah ini dan ketik y jika diminta konfirmasi):
+-------------------------------------------------------------------------------------------------------------------------------------
+npm approve-scripts --allow-scripts-pending
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Langkah 3: Buat File server.js
+Buat file baru bernama server.js di dalam folder /www/wwwroot/wa-gateway/. Lalu isi file tersebut dengan kode di bawah ini:
+-------------------------------------------------------------------------------------------------------------------------------------
+const express = require('express');
+const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
+const fs = require('fs');
+const path = require('path');
+const QRCode = require('qrcode');
+
+const app = express();
+app.use(express.json({ limit: '50mb' }));
+
+let sock;
+let currentQR = null;
+let isOnline = false;
+
+async function connectToWhatsApp() {
+    const { state, saveCreds } = await useMultiFileAuthState('auth_info');
+    sock = makeWASocket({
+        auth: state,
+        printQRInTerminal: false 
+    });
+
+    sock.ev.on('creds.update', saveCreds);
+    sock.ev.on('connection.update', async (update) => {
+        const { connection, lastDisconnect, qr } = update;
+        
+        if (qr) {
+            currentQR = await QRCode.toDataURL(qr);
+            isOnline = false;
+        }
+        
+        if (connection === 'close') {
+            currentQR = null;
+            isOnline = false;
+            const shouldReconnect = (lastDisconnect.error)?.output?.statusCode !== DisconnectReason.loggedOut;
+            if (shouldReconnect) {
+                connectToWhatsApp();
+            }
+        } else if (connection === 'open') {
+            currentQR = null;
+            isOnline = true;
+            console.log('✅ WhatsApp Gateway Terhubung!');
+        }
+    });
+}
+
+connectToWhatsApp();
+
+app.get('/status', (req, res) => {
+    res.json({ status: isOnline, qr: currentQR });
+});
+
+app.post('/logout', async (req, res) => {
+    try {
+        if (sock) {
+            await sock.logout();
+        }
+        const authDir = path.resolve('./auth_info');
+        if (fs.existsSync(authDir)) {
+            fs.rmSync(authDir, { recursive: true, force: true });
+        }
+        currentQR = null;
+        isOnline = false;
+        connectToWhatsApp(); 
+        res.json({ status: true, message: 'Berhasil logout, QR baru sedang dibuat.' });
+    } catch (error) {
+        res.status(500).json({ status: false, message: error.message });
+    }
+});
+
+app.post('/send-image', async (req, res) => {
+    try {
+        const { number, imagesBase64, caption } = req.body;
+        
+        let formattedNumber = number.replace(/[^0-9]/g, '');
+        if (formattedNumber.startsWith('0')) {
+            formattedNumber = '62' + formattedNumber.substring(1);
+        }
+
+        if(caption) {
+            await sock.sendMessage(`${formattedNumber}@s.whatsapp.net`, { text: caption });
+        }
+
+        for (const img of imagesBase64) {
+            const buffer = Buffer.from(img, 'base64');
+            await sock.sendMessage(`${formattedNumber}@s.whatsapp.net`, { image: buffer });
+            await new Promise(resolve => setTimeout(resolve, 500));
+        }
+
+        res.json({ status: true, message: 'Semua gambar berhasil dikirim' });
+    } catch (error) {
+        console.error('Error kirim WA:', error);
+        res.status(500).json({ status: false, message: error.message });
+    }
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`🚀 WA Gateway berjalan di http://localhost:${PORT}`);
+});
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Langkah 4: Jalankan Aplikasi dengan PM2
+Agar aplikasi berjalan terus-menerus di background, gunakan PM2:
+-------------------------------------------------------------------------------------------------------------------------------------
+# Mulai aplikasi
+pm2 start server.js --name wa-gateway
+
+# Cek status aplikasi (pastikan statusnya "online")
+pm2 status
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Langkah 5: Simpan Konfigurasi Auto-Start (Sangat Penting!)
+Agar WA Gateway otomatis hidup kembali saat server mati listrik/restart, jalankan 2 perintah ini:
+-------------------------------------------------------------------------------------------------------------------------------------
+pm2 save
+pm2 startup
+-------------------------------------------------------------------------------------------------------------------------------------
+(Jika perintah pm2 startup mengeluarkan teks panjang berwarna kuning/hijau yang menyuruh Anda mengetik perintah sudo env PATH=..., copy perintah tersebut, paste di terminal, tekan enter. Lalu ketik pm2 save sekali lagi).
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Langkah 6: Buka Port Firewall
+Buka aplikasi aaPanel di browser:
+
+Masuk ke menu Security.
+Pada bagian Firewall, isi Port: 3000, lalu klik Release (Accept).
+(Ini agar aplikasi PHP di server lain bisa mengirim perintah ke server WA Gateway ini).
+-------------------------------------------------------------------------------------------------------------------------------------
+🔄 Cara Restart / Update Jika Ada Perubahan Kode
+Jika Anda mengubah isi file server.js, Anda wajib merestart PM2 agar perubahan diterapkan:
+-------------------------------------------------------------------------------------------------------------------------------------
+pm2 restart wa-gateway
+-------------------------------------------------------------------------------------------------------------------------------------
+🛑 Cara Menghentikan WA Gateway (Jika Mau Dihapus)
+Jika ingin berhenti menggunakan aplikasi ini:
+-------------------------------------------------------------------------------------------------------------------------------------
+pm2 delete wa-gateway
