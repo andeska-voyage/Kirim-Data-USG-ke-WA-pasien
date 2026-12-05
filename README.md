@@ -6,7 +6,10 @@
 </p>
 
 
-# Kirim-Data-USG-ke-WA-pasien
+# Kirim-Data-USG-ke-WA-pasien (Belum Full Source)
+## Dokumentasi & Penawaran Aplikasi
+
+[📄 Lihat Panduan Aplikasi (PDF)](Aplikasi Kirim USG ke WA Pasien.pdf)
 **#Full_source_code_hubungi_WA_:_08990094194**
 
 🩻 USG-WA Sender (Integrasi Orthanc, SIMRS & WhatsApp Gateway)
