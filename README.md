@@ -1,7 +1,8 @@
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2e84ce73-4d39-487d-a66a-7e24b8582b6d" width="30%" alt="Screenshot aplikasi 1" />
-  <img src="https://github.com/user-attachments/assets/3a93cbc2-5845-4105-bfb5-92e3aa8e931e" width="30%" alt="Screenshot aplikasi 2" />
-  <img src="https://github.com/user-attachments/assets/6b123474-a8af-4b65-b256-f65da534809b" width="30%" alt="Screenshot aplikasi 3" />
+  <img src="https://github.com/user-attachments/assets/8256ff93-bf0b-4e61-96dd-4eb9d8f2f610" width="30%" alt="Screenshot aplikasi 1" />
+  <img src="https://github.com/user-attachments/assets/7228c656-fec8-4086-a16c-27d665948529" width="30%" alt="Screenshot aplikasi 2" />
+  <img src="https://github.com/user-attachments/assets/bb259d6c-d9f7-4d74-9017-e4765e6fd6e7" width="30%" alt="Screenshot aplikasi 3" />
 </p>
 
 
