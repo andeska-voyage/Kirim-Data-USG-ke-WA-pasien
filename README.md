@@ -1,8 +1,9 @@
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2e84ce73-4d39-487d-a66a-7e24b8582b6d" width="30%" alt="Screenshot 1">
-  <img src="https://github.com/user-attachments/assets/3a93cbc2-5845-4105-bfb5-92e3aa8e931e" width="30%" alt="Screenshot 2">
-  <img src="https://github.com/user-attachments/assets/6b123474-a8af-4b65-b256-f65da534809b" width="30%" alt="Screenshot 3">
-</p>
+![Screenshot 1](https://github.com/user-attachments/assets/2e84ce73-4d39-487d-a66a-7e24b8582b6d)
+
+![Screenshot 2](https://github.com/user-attachments/assets/3a93cbc2-5845-4105-bfb5-92e3aa8e931e)
+
+![Screenshot 3](https://github.com/user-attachments/assets/6b123474-a8af-4b65-b256-f65da534809b)
+
 
 # Kirim-Data-USG-ke-WA-pasien
 **#Full_source_code_hubungi_WA_:_08990094194**
