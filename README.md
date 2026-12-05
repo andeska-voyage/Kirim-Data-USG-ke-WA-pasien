@@ -1,9 +1,18 @@
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/8256ff93-bf0b-4e61-96dd-4eb9d8f2f610" width="30%" alt="Screenshot aplikasi 1" />
-  <img src="https://github.com/user-attachments/assets/7228c656-fec8-4086-a16c-27d665948529" width="30%" alt="Screenshot aplikasi 2" />
-  <img src="https://github.com/user-attachments/assets/bb259d6c-d9f7-4d74-9017-e4765e6fd6e7" width="30%" alt="Screenshot aplikasi 3" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="https://github.com/user-attachments/assets/8256ff93-bf0b-4e61-96dd-4eb9d8f2f610" width="100%" alt="Screenshot aplikasi 1" />
+    </td>
+    <td align="center" width="33%">
+      <img src="https://github.com/user-attachments/assets/7228c656-fec8-4086-a16c-27d665948529" width="100%" alt="Screenshot aplikasi 2" />
+    </td>
+    <td align="center" width="33%">
+      <img src="https://github.com/user-attachments/assets/bb259d6c-d9f7-4d74-9017-e4765e6fd6e7" width="100%" alt="Screenshot aplikasi 3" />
+    </td>
+  </tr>
+</table>
+
 
 
 # Kirim-Data-USG-ke-WA-pasien (Belum Full Source)
